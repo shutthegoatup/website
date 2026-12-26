@@ -1,0 +1,31 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import { mayi, mayiProblemPath, mayiProblems } from "~/lib/mayi";
+---
+
+<BaseLayout title={mayi.title} description={mayi.description}>
+  <section class="border-b-2 border-ink">
+    <div class="mx-auto max-w-[110rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
+      <p class="stamp text-ash-deep">Open source</p>
+      <h1 class="display mt-6 text-[clamp(2.8rem,9vw,7rem)]">{mayi.title}</h1>
+
+      <div class="prose mt-14">
+        <p>{mayi.description}</p>
+        <p>
+          <a href={mayi.repository}>Code</a> and{" "}
+          <a href={mayi.specification}>specification</a> are on GitHub.
+        </p>
+        <h2>Why the answer is no</h2>
+        <p>There are four reasons, and each has a problem type:</p>
+        <ul>
+          {mayiProblems.map((problem) => (
+            <li>
+              <code>{problem.reason}</code>:{" "}
+              <a href={mayiProblemPath(problem.reason)}>{problem.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
