@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { capabilities, principles, products, site, team } from "~/lib/site";
+import { mayi } from "~/lib/mayi";
 import { allWriting, articleDate, articleUrl } from "~/lib/writing";
 
 const statusNote: Record<(typeof products)[number]["status"], string> = {
@@ -63,6 +64,7 @@ const body = (writing: Awaited<ReturnType<typeof allWriting>>) =>
     ...(writing.length > 0
       ? [`- [Writing](${site.url}/writing): long-form notes on the work.`]
       : []),
+    `- [mayi](${site.url}/mayi): ${mayi.description}`,
     `- [Privacy](${site.url}/privacy): what this site does and does not collect.`,
     "",
   ].join("\n");

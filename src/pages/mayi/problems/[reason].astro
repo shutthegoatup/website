@@ -1,0 +1,69 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import {
+  mayi,
+  mayiProblemPath,
+  mayiProblems,
+  type MayiProblem,
+} from "~/lib/mayi";
+import { site } from "~/lib/site";
+
+export const getStaticPaths: GetStaticPaths = () =>
+  mayiProblems.map((problem) => ({
+    params: { reason: problem.reason },
+    props: { problem },
+  }));
+
+const { problem } = Astro.props as { problem: MayiProblem };
+
+const type = `${site.url}${mayiProblemPath(problem.reason)}`;
+const body = JSON.stringify(
+  { type, title: problem.title, status: 403, ...problem.example },
+  null,
+  2,
+);
+---
+
+<BaseLayout title={`${problem.title} (mayi)`} description={problem.meaning}>
+  <article class="border-b-2 border-ink">
+    <div class="mx-auto max-w-[110rem] px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
+      <nav class="stamp text-ash-deep" aria-label="Breadcrumb">
+        <a class="link-underline" href="/mayi">
+          {mayi.title}
+        </a>
+        <span aria-hidden="true"> / </span>
+        <span>{problem.reason}</span>
+      </nav>
+      <h1 class="display mt-6 max-w-4xl text-[clamp(2.4rem,6.4vw,5.5rem)]">
+        {problem.title}
+      </h1>
+
+      <div class="prose mt-14">
+        <p>{problem.meaning}</p>
+        <h2>What to do with it</h2>
+        <p>{problem.next}</p>
+        <h2>What it looks like</h2>
+        <p>
+          An API answers 403 with a problem as{" "}
+          <a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457</a>{" "}
+          describes. Recognise it by its <code>type</code>, which is this page’s
+          address.
+        </p>
+        <pre tabindex="0"><code>{body}</code></pre>
+        {problem.facts.length > 0 && (
+          <ul>
+            {problem.facts.map((fact) => (
+              <li>
+                <code>{fact.name}</code>: {fact.means}.
+              </li>
+            ))}
+          </ul>
+        )}
+        <p>
+          The rest: <a href={mayi.specification}>the mayi specification</a>
+        </p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
