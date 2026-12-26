@@ -5,7 +5,7 @@
 export const mayi = {
   title: "mayi",
   description:
-    "An open standard and libraries for asking whether a person may do something and, when the answer is no, why.",
+    "Open-source libraries for asking whether a person may do something and, when the answer is no, why. They speak the OpenID AuthZEN API.",
   repository: "https://github.com/shutthegoatup/mayi",
   specification:
     "https://github.com/shutthegoatup/mayi/blob/main/spec/README.md",
